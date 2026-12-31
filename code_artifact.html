@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لإسراء.. بنتي وحبيبتي</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Amiri, Cairo, Aref Ruqaa -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Aref+Ruqaa:wght@400;700&family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for subtle icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Canvas Confetti for the surprise shower -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FDF8F5',
+                        blush: '#FCE4EC',
+                        softrose: '#F4C2C2',
+                        burgundy: '#6D1D3B',
+                        gold: '#C5A059',
+                        deepText: '#3A1C28'
+                    },
+                    fontFamily: {
+                        ruqaa: ['"Aref Ruqaa"', 'serif'],
+                        amiri: ['"Amiri"', 'serif'],
+                        cairo: ['"Cairo"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Custom romantic styling & animations */
+        body {
+            background-color: #FDF8F5;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(252, 228, 236, 0.75) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(244, 194, 194, 0.45) 0px, transparent 50%);
+            color: #3A1C28;
+            font-family: 'Cairo', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+        }
+
+        /* Floating Petals/Hearts Background */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .petal {
+            position: absolute;
+            top: -10%;
+            opacity: 0.35;
+            animation: fall linear infinite;
+            color: #E5989B;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            10% { opacity: 0.45; }
+            90% { opacity: 0.35; }
+            100% {
+                transform: translateY(110vh) rotate(360deg) translateX(40px);
+                opacity: 0;
+            }
+        }
+
+        /* Glassmorphism Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(197, 160, 89, 0.28);
+            box-shadow: 0 15px 35px -5px rgba(109, 29, 59, 0.08);
+        }
+
+        /* Envelope Wax Seal Animation */
+        .envelope-wrapper {
+            transition: transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+        
+        .wax-seal {
+            background: radial-gradient(circle at 30% 30%, #B81D3D, #7A0E24);
+            box-shadow: 0 4px 15px rgba(122, 14, 36, 0.45), inset 0 2px 4px rgba(255,255,255,0.3);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.08);
+            box-shadow: 0 6px 22px rgba(122, 14, 36, 0.6);
+        }
+
+        .letter-content {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: max-height 1.2s ease-in-out, opacity 1s ease-in-out 0.2s, padding 0.8s ease;
+        }
+
+        .letter-content.open {
+            max-height: 1500px;
+            opacity: 1;
+        }
+
+        /* 3D Flip Cards for "Reasons Why I Love You" */
+        .flip-card {
+            perspective: 1000px;
+            height: 215px;
+        }
+
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.75s cubic-bezier(0.4, 0.2, 0.2, 1);
+            transform-style: preserve-3d;
+        }
+
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+
+        .flip-card-front {
+            background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(252,228,236,0.68));
+            border: 1px solid rgba(197, 160, 89, 0.35);
+            box-shadow: 0 10px 25px rgba(109, 29, 59, 0.06);
+        }
+
+        .flip-card-back {
+            background: linear-gradient(135deg, #6D1D3B, #8C284D);
+            color: #FDF8F5;
+            transform: rotateY(180deg);
+            border: 1px solid rgba(197, 160, 89, 0.5);
+            box-shadow: 0 12px 30px rgba(109, 29, 59, 0.22);
+        }
+
+        /* Pulse animation for CTA */
+        @keyframes soft-pulse {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(109, 29, 59, 0.35); }
+            50% { box-shadow: 0 0 0 14px rgba(109, 29, 59, 0); }
+        }
+        .pulse-btn {
+            animation: soft-pulse 2.5s infinite;
+        }
+
+        /* Editable outline when in edit mode */
+        .editing-active [data-editable] {
+            outline: 2px dashed #C5A059;
+            outline-offset: 4px;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 6px;
+            cursor: text;
+            padding: 2px 6px;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-blush selection:text-burgundy">
+
+    <!-- Subtle Floating Hearts/Petals Background -->
+    <div id="floating-bg" class="floating-bg"></div>
+
+    <!-- Main Container -->
+    <main class="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- 1. Hero Section -->
+        <section id="hero" class="min-h-[88vh] flex flex-col items-center justify-center text-center py-14">
+            <div class="mb-6 inline-flex items-center gap-2 px-5 py-1.5 rounded-full bg-white/75 border border-gold/35 text-burgundy text-sm font-medium shadow-sm">
+                <i class="fa-solid fa-heart text-xs text-rose-500 animate-pulse"></i>
+                <span>مفاجأة مخصوص عشانك يا بنتي</span>
+            </div>
+
+            <h1 data-editable="heroTitle" class="font-ruqaa text-5xl sm:text-6xl md:text-7xl text-burgundy leading-tight mb-6 drop-shadow-sm">
+                لإسراء.. بنتي وحبيبتي
+            </h1>
+
+            <p data-editable="heroSubtitle" class="font-amiri text-2xl sm:text-3xl text-deepText/85 max-w-2xl leading-relaxed mb-10">
+                7 شهور عدّوا كأنهم لحظة، ولسه كل يوم بحبك أكتر من اللي قبله
+            </p>
+
+            <button onclick="openAndScrollToLetter()" class="pulse-btn group relative inline-flex items-center gap-3 px-9 py-4 rounded-full bg-burgundy text-ivory font-semibold text-lg shadow-xl hover:bg-[#56152E] transition-all duration-300 transform hover:-translate-y-1">
+                <span>افتحي رسالتي</span>
+                <i class="fa-solid fa-envelope-open-text transition-transform group-hover:rotate-6"></i>
+            </button>
+
+            <div class="mt-14 text-gold/75 animate-bounce">
+                <i class="fa-solid fa-chevron-down text-xl"></i>
+            </div>
+        </section>
+
+        <!-- 2. Memories Counter Banner (7 Months) -->
+        <section id="counter-section" class="pb-12 sm:pb-16">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-gold/40 text-center max-w-3xl mx-auto">
+                <div class="inline-flex items-center gap-2 text-gold text-sm font-semibold mb-3">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>عداد حكايتنا الجميلة</span>
+                    <i class="fa-solid fa-sparkles"></i>
+                </div>
+                <h2 data-editable="counterTitle" class="font-ruqaa text-3xl sm:text-4xl text-burgundy mb-6">
+                    7 شهور من الضحك والونس
+                </h2>
+                <div class="grid grid-cols-3 gap-3 sm:gap-6 max-w-xl mx-auto">
+                    <div class="bg-white/80 rounded-2xl p-4 border border-blush shadow-sm">
+                        <div class="font-cairo font-bold text-2xl sm:text-3xl text-burgundy">7</div>
+                        <div class="text-xs sm:text-sm text-deepText/70 mt-1">شهور سوا</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 border border-blush shadow-sm">
+                        <div class="font-cairo font-bold text-2xl sm:text-3xl text-burgundy">210</div>
+                        <div class="text-xs sm:text-sm text-deepText/70 mt-1">يوم تقريباً</div>
+                    </div>
+                    <div class="bg-white/80 rounded-2xl p-4 border border-blush shadow-sm">
+                        <div class="font-cairo font-bold text-2xl sm:text-3xl text-burgundy">∞</div>
+                        <div class="text-xs sm:text-sm text-deepText/70 mt-1">حب ليكي</div>
+                    </div>
+                </div>
+                <p data-editable="counterSubtitle" class="font-amiri text-xl text-deepText/80 mt-6">
+                    210 يوم تقريباً من أجمل أيام عمري.. ولسه اللي جاي أحلى بإذن الله ❤️
+                </p>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Love Letter / Wax-Sealed Envelope -->
+        <section id="letter-section" class="py-10 sm:py-16 scroll-mt-8">
+            <div class="text-center mb-10">
+                <span class="text-gold text-sm tracking-widest font-semibold">رسالة من القلب</span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl text-burgundy mt-2">جواب ليكي يا إسراء</h2>
+            </div>
+
+            <div class="envelope-wrapper max-w-2xl mx-auto">
+                <div id="envelope-card" class="glass-card rounded-3xl overflow-hidden border border-gold/40 relative">
+                    
+                    <!-- Decorative Top Flap Bar -->
+                    <div class="bg-gradient-to-l from-blush/90 via-ivory to-blush/90 py-8 px-6 text-center border-b border-gold/25 relative">
+                        <p id="envelope-hint" class="font-amiri text-xl text-burgundy/85 mb-4">
+                            اضغطي على ختم الشمع الأحمر عشان تفتحي الرسالة
+                        </p>
+                        
+                        <!-- Red Heart Wax Seal Button -->
+                        <button id="wax-seal-btn" onclick="toggleLetter()" class="wax-seal mx-auto w-20 h-20 rounded-full flex items-center justify-center text-ivory border-2 border-gold/60 cursor-pointer relative z-10" title="افتحي الرسالة">
+                            <i class="fa-solid fa-heart text-3xl text-[#FFE5EC] drop-shadow"></i>
+                        </button>
+                    </div>
+
+                    <!-- Hidden Letter Paper Content -->
+                    <div id="letter-content" class="letter-content bg-[#FFFCFA] px-6 sm:px-10">
+                        <div class="py-10 space-y-6 text-right">
+                            <div class="flex items-center justify-between border-b border-gold/20 pb-4">
+                                <span data-editable="letterGreeting" class="font-ruqaa text-2xl sm:text-3xl text-burgundy">يا إسراء.. يا بنتي وحبيبتي،</span>
+                                <i class="fa-solid fa-feather-pointed text-gold/70 text-xl"></i>
+                            </div>
+
+                            <div data-editable="mainLetter" class="font-amiri text-xl sm:text-2xl leading-[2.1] text-deepText whitespace-pre-line">
+يمكن المسافة دلوقتي مخليانا بعيد عن بعض، بس الحقيقة إنك أقرب حاجة لقلبي طول الوقت.
+
+في السبع شهور اللي فاتوا، غيرتي فيا حاجات كتير أوي من غير ما تحسي.. بقيتي راحتي لما أتعب، والضحكة اللي بتطلع من قلبي لما أفتكر أي تفصيلة بينا، والشخص الوحيد اللي بحس إني نفسي معاه ومش محتاج أتصنع.
+
+بفرحلك كأنك بنتي، وبحبك بكل ما في الكلمة من معنى.
+
+شكراً إنك في حياتي، وإنك خلتيني أعرف طعم الحب الحقيقي. كل يوم معاكي نعمة، ولسه اللي جاي أحلى بإذن الله.
+                            </div>
+
+                            <div class="pt-6 border-t border-gold/20 flex flex-col items-end">
+                                <span class="font-amiri text-xl text-deepText/80">بحبك أوي،</span>
+                                <span data-editable="senderName" class="font-ruqaa text-3xl text-burgundy mt-1">حبيبك.</span>
+                            </div>
+
+                            <div class="pt-4 text-center">
+                                <button onclick="toggleLetter()" class="text-sm text-burgundy/60 hover:text-burgundy underline decoration-dotted transition">
+                                    إغلاق الظرف
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. "Reasons Why I Love You" (Flip Cards) -->
+        <section id="reasons-section" class="py-14 sm:py-20">
+            <div class="text-center mb-12">
+                <span class="text-gold text-sm tracking-widest font-semibold">تفاصيلك اللي بتجنني</span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl text-burgundy mt-2">ليه بحبك يا بنتي؟</h2>
+                <p class="text-deepText/70 mt-3 text-sm sm:text-base">اضغطي على كل كارت عشان يتقلب وتشوفي السبب</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">١</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">ضحكتك</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-face-smile-beam text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason1" class="font-amiri text-xl leading-relaxed">لأن ضحكتك بتنسيني أي هم، وبتخلي اليوم كله يتغير في ثانية.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">٢</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">طيبتك</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-heart text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason2" class="font-amiri text-xl leading-relaxed">لأن قلبك أبيض وحنين أوي، وده أكتر شيء مطمني فيكي.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">٣</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">اهتمامك</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-hands-holding-circle text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason3" class="font-amiri text-xl leading-relaxed">لأنك بتسألي وبتاخدي بالك من أصغر تفاصيل يومي.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">٤</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">الونس</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-house-heart text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason4" class="font-amiri text-xl leading-relaxed">لأن وجودك جنبي حتى بالكلام أو من بعيد بيحسسني بأمان الدنيا.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">٥</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">عقلك وروحك</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-sparkles text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason5" class="font-amiri text-xl leading-relaxed">لأنك ذكية وجميلة من جوه قبل بره، وبحب كلامنا في أي موضوع.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card cursor-pointer" onclick="this.classList.toggle('flipped')">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <span class="font-ruqaa text-4xl text-gold mb-2">٦</span>
+                            <h3 class="font-cairo font-bold text-lg text-burgundy">إنك إنتي</h3>
+                            <span class="text-xs text-deepText/50 mt-3"><i class="fa-solid fa-hand-pointer ml-1"></i>اضغطي هنا</span>
+                        </div>
+                        <div class="flip-card-back">
+                            <i class="fa-solid fa-crown text-2xl text-gold mb-3"></i>
+                            <p data-editable="reason6" class="font-amiri text-xl leading-relaxed">ببساطة عشان مفيش منك اتنين، وإنتي أغلى صدفة في الـ 7 شهور اللي فاتوا.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. "Open When..." Section -->
+        <section id="open-when-section" class="py-14 sm:py-20">
+            <div class="text-center mb-12">
+                <span class="text-gold text-sm tracking-widest font-semibold">معاكي في كل وقت</span>
+                <h2 class="font-ruqaa text-4xl sm:text-5xl text-burgundy mt-2">افتحيها لما...</h2>
+                <p class="text-deepText/70 mt-3 text-sm sm:text-base">اختاري الحالة اللي بتحسي بيها دلوقتي</p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-3xl mx-auto">
+                <!-- Open When 1 -->
+                <button onclick="openModal('missMe')" class="glass-card group p-6 rounded-2xl text-right flex items-center gap-5 hover:border-burgundy/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-burgundy text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-envelope-open"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cairo font-bold text-lg sm:text-xl text-burgundy">افتحيها لما توحشكِ</h3>
+                        <p class="text-sm text-deepText/65 mt-1">رسالة دافية ليكي دلوقتي</p>
+                    </div>
+                </button>
+
+                <!-- Open When 2 -->
+                <button onclick="openModal('sad')" class="glass-card group p-6 rounded-2xl text-right flex items-center gap-5 hover:border-burgundy/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-burgundy text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-cloud-sun"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cairo font-bold text-lg sm:text-xl text-burgundy">افتحيها لما تكوني مضايقة</h3>
+                        <p class="text-sm text-deepText/65 mt-1">كلام يطيب خاطرك يا بنتي</p>
+                    </div>
+                </button>
+
+                <!-- Open When 3 -->
+                <button onclick="openModal('smile')" class="glass-card group p-6 rounded-2xl text-right flex items-center gap-5 hover:border-burgundy/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-burgundy text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-face-smile-beam"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cairo font-bold text-lg sm:text-xl text-burgundy">افتحيها لما تبتسمي</h3>
+                        <p class="text-sm text-deepText/65 mt-1">يا بختي بيكي وبابتسامتك</p>
+                    </div>
+                </button>
+
+                <!-- Open When 4 -->
+                <button onclick="openModal('love')" class="glass-card group p-6 rounded-2xl text-right flex items-center gap-5 hover:border-burgundy/50 transition-all duration-300 transform hover:-translate-y-1">
+                    <div class="w-14 h-14 rounded-2xl bg-blush flex items-center justify-center text-burgundy text-2xl shrink-0 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-star"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-cairo font-bold text-lg sm:text-xl text-burgundy">افتحيها لما تحتاجي تعرفي قد إيه بحبك</h3>
+                        <p class="text-sm text-deepText/65 mt-1">وصف صغير لحبي ليكي</p>
+                    </div>
+                </button>
+            </div>
+        </section>
+
+        <!-- 6. Interactive Surprise Button -->
+        <section id="surprise-section" class="py-16 text-center">
+            <div class="glass-card max-w-2xl mx-auto rounded-3xl p-8 sm:p-12 border border-gold/40">
+                <i class="fa-solid fa-gift text-4xl text-gold mb-5"></i>
+                <h2 class="font-ruqaa text-3xl sm:text-4xl text-burgundy mb-4">فاضل حاجة أخيرة...</h2>
+                <p class="text-deepText/75 mb-8">مستعدة تشوفي الوعد اللي بيني وبينك يا إسراء؟</p>
+                
+                <button onclick="triggerSurprise()" class="px-9 py-4 rounded-full bg-gradient-to-l from-burgundy to-[#9B2C51] text-ivory font-bold text-lg shadow-xl hover:shadow-2xl transition-all duration-300 transform hover:scale-105 active:scale-95">
+                    اضغطي هنا يا بنتي ❤️
+                </button>
+
+                <!-- Hidden Final Sweet Promise -->
+                <div id="surprise-message" class="hidden mt-8 pt-8 border-t border-gold/30 transition-all duration-700">
+                    <p data-editable="surprisePromise" class="font-amiri text-2xl sm:text-3xl text-burgundy leading-relaxed">
+                        وعد مني: هفضل جنبك، أحميكي، وأحبك كل يوم أكتر من اللي قبله.. يا إسراء، إنتي أجمل حاجة حصلتلي في حياتي.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="relative z-10 text-center pb-8 text-deepText/55 text-sm">
+        <p>صُنع بكل حب مخصوص عشان إسراء (بنتي) <i class="fa-solid fa-heart text-rose-500 mx-1"></i></p>
+    </footer>
+
+    <!-- Modal Popup for "Open When..." Cards -->
+    <div id="modal-overlay" class="fixed inset-0 z-50 hidden items-center justify-center bg-burgundy/40 backdrop-blur-sm p-4 transition-opacity">
+        <div class="bg-[#FFFCFA] rounded-3xl max-w-lg w-full p-8 shadow-2xl border border-gold/40 relative transform transition-all">
+            <button onclick="closeModal()" class="absolute top-5 left-5 w-9 h-9 rounded-full bg-blush/60 text-burgundy hover:bg-burgundy hover:text-ivory flex items-center justify-center transition">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="text-center mb-5">
+                <span id="modal-icon" class="inline-flex w-14 h-14 rounded-full bg-blush items-center justify-center text-burgundy text-2xl mb-3"></span>
+                <h3 id="modal-title" class="font-ruqaa text-2xl sm:text-3xl text-burgundy"></h3>
+            </div>
+            <p id="modal-body" class="font-amiri text-xl sm:text-2xl leading-relaxed text-deepText text-center whitespace-pre-line mb-6"></p>
+            <div class="text-center">
+                <button onclick="closeModal()" class="px-6 py-2 rounded-full bg-burgundy text-ivory text-sm hover:bg-[#56152E] transition">
+                    تسلملي يا حبيبي ❤️
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. Floating Easy Edit Mode Button (Bottom Left) -->
+    <div class="fixed bottom-5 left-5 z-40 flex flex-col items-start gap-2">
+        <div id="edit-toolbar" class="hidden glass-card rounded-2xl p-3 text-xs text-deepText shadow-xl border border-gold/50 max-w-[230px]">
+            <p class="font-bold text-burgundy mb-1"><i class="fa-solid fa-pen-to-square ml-1"></i>وضع التعديل شغّال</p>
+            <p class="mb-2 leading-relaxed">اضغط على أي نص جوه المربع المنقّط وعدّله براحتك (زي اسمك في التوقيع)، وبعدين اضغط حفظ.</p>
+            <div class="flex gap-2">
+                <button onclick="saveEdits()" class="flex-1 bg-burgundy text-ivory py-1.5 rounded-lg font-medium hover:bg-[#56152E]">حفظ</button>
+                <button onclick="resetDefaults()" class="px-2.5 bg-blush text-burgundy py-1.5 rounded-lg hover:bg-softrose" title="إرجاع النص الأصلي">إعادة</button>
+            </div>
+        </div>
+        <button id="edit-toggle-btn" onclick="toggleEditMode()" class="w-12 h-12 rounded-full bg-white/90 text-burgundy border border-gold/50 shadow-lg flex items-center justify-center hover:bg-burgundy hover:text-ivory transition-all" title="تعديل الكلام">
+            <i class="fa-solid fa-pen"></i>
+        </button>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-50 hidden bg-burgundy text-ivory px-6 py-3 rounded-full shadow-2xl text-sm font-medium">
+        تم حفظ تعديلاتك بنجاح ❤️
+    </div>
+
+    <script>
+        // Customized "Open When..." messages for Esraa ("بنتي")
+        const openWhenData = {
+            missMe: {
+                title: "افتحيها لما توحشكِ",
+                icon: "fa-solid fa-envelope-open",
+                body: "غمضي عينك ثانية وافتكري إني دلوقتي أكيد بفكر فيكي. المسافة مؤقتة، وهيجي اليوم اللي مش هنفترق فيه أبداً.. بحبك يا بنتي."
+            },
+            sad: {
+                title: "افتحيها لما تكوني مضايقة",
+                icon: "fa-solid fa-cloud-sun",
+                body: "ما تضايقيش نفسك أبداً، إنتي أغلى من أي حاجة تزعلك. خدي نفس عميق، وكلميني في أي وقت.. أنا دايماً سندك وضهرك."
+            },
+            smile: {
+                title: "افتحيها لما تبتسمي",
+                icon: "fa-solid fa-face-smile-beam",
+                body: "يا بختي بيكي وبابتسامتك! خليكي دايماً مبسوطة، عشان ضحكتك دي هي اللي بتخليني أكمل يومي وأنا مرتاح."
+            },
+            love: {
+                title: "افتحيها لما تحتاجي تعرفي قد إيه بحبك",
+                icon: "fa-solid fa-star",
+                body: "لو لمست كل النجوم عشان أوصفلك حبي، مش هكفي. في 7 شهور بس بقيتي بيتي وراحتي وأهم حد في حياتي."
+            }
+        };
+
+        // 1. Floating Hearts/Petals Background Generator
+        function createFloatingPetals() {
+            const container = document.getElementById('floating-bg');
+            const icons = ['fa-heart', 'fa-spa', 'fa-star'];
+            const count = 18;
+
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('i');
+                const iconClass = icons[Math.floor(Math.random() * icons.length)];
+                el.className = `fa-solid ${iconClass} petal`;
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.fontSize = (Math.random() * 14 + 10) + 'px';
+                el.style.animationDuration = (Math.random() * 12 + 10) + 's';
+                el.style.animationDelay = (Math.random() * 10) + 's';
+                container.appendChild(el);
+            }
+        }
+
+        // 2. Hero Button Action: Scroll smoothly & open envelope
+        function openAndScrollToLetter() {
+            const section = document.getElementById('letter-section');
+            section.scrollIntoView({ behavior: 'smooth' });
+            setTimeout(() => {
+                const content = document.getElementById('letter-content');
+                if (!content.classList.contains('open')) {
+                    toggleLetter();
+                }
+            }, 650);
+        }
+
+        // Toggle Wax-Sealed Letter
+        function toggleLetter() {
+            const content = document.getElementById('letter-content');
+            const hint = document.getElementById('envelope-hint');
+            content.classList.toggle('open');
+            if (content.classList.contains('open')) {
+                hint.textContent = "اقرئيها بقلبك يا بنتي ❤️";
+            } else {
+                hint.textContent = "اضغطي على ختم الشمع الأحمر عشان تفتحي الرسالة";
+            }
+        }
+
+        // 3. "Open When..." Modal Logic
+        function openModal(key) {
+            const data = openWhenData[key];
+            if (!data) return;
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-icon').innerHTML = `<i class="${data.icon}"></i>`;
+            document.getElementById('modal-body').textContent = data.body;
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.remove('hidden');
+            overlay.classList.add('flex');
+        }
+
+        function closeModal() {
+            const overlay = document.getElementById('modal-overlay');
+            overlay.classList.add('hidden');
+            overlay.classList.remove('flex');
+        }
+
+        // Close modal when clicking outside box
+        document.getElementById('modal-overlay').addEventListener('click', (e) => {
+            if (e.target.id === 'modal-overlay') closeModal();
+        });
+
+        // 4. Surprise Button & Confetti Hearts Shower
+        function triggerSurprise() {
+            const msg = document.getElementById('surprise-message');
+            msg.classList.remove('hidden');
+
+            const colors = ['#6D1D3B', '#C5A059', '#F4C2C2', '#E5989B', '#B81D3D', '#FDF8F5'];
+            confetti({
+                particleCount: 100,
+                spread: 85,
+                origin: { y: 0.65 },
+                colors: colors
+            });
+            setTimeout(() => {
+                confetti({
+                    particleCount: 60,
+                    angle: 60,
+                    spread: 65,
+                    origin: { x: 0 },
+                    colors: colors
+                });
+                confetti({
+                    particleCount: 60,
+                    angle: 120,
+                    spread: 65,
+                    origin: { x: 1 },
+                    colors: colors
+                });
+            }, 300);
+        }
+
+        // 5. Easy Edit Mode (localStorage persistence)
+        let isEditing = false;
+
+        function toggleEditMode() {
+            isEditing = !isEditing;
+            const toolbar = document.getElementById('edit-toolbar');
+            const editables = document.querySelectorAll('[data-editable]');
+
+            if (isEditing) {
+                document.body.classList.add('editing-active');
+                toolbar.classList.remove('hidden');
+                // Show hidden sections while editing
+                document.getElementById('letter-content').classList.add('open');
+                document.getElementById('surprise-message').classList.remove('hidden');
+                editables.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                });
+            } else {
+                saveEdits();
+            }
+        }
+
+        function saveEdits() {
+            const editables = document.querySelectorAll('[data-editable]');
+            const savedData = {};
+            editables.forEach(el => {
+                const key = el.getAttribute('data-editable');
+                savedData[key] = el.innerText;
+                el.removeAttribute('contenteditable');
+            });
+            localStorage.setItem('esraaGiftData', JSON.stringify(savedData));
+            
+            isEditing = false;
+            document.body.classList.remove('editing-active');
+            document.getElementById('edit-toolbar').classList.add('hidden');
+            showToast("تم حفظ تعديلاتك بنجاح ❤️");
+        }
+
+        function loadSavedData() {
+            try {
+                const raw = localStorage.getItem('esraaGiftData');
+                if (!raw) return;
+                const savedData = JSON.parse(raw);
+                Object.keys(savedData).forEach(key => {
+                    const el = document.querySelector(`[data-editable="${key}"]`);
+                    if (el && savedData[key]) {
+                        el.innerText = savedData[key];
+                    }
+                });
+            } catch (err) {
+                console.error("Failed to load saved edits", err);
+            }
+        }
+
+        function resetDefaults() {
+            localStorage.removeItem('esraaGiftData');
+            location.reload();
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.remove('hidden');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2500);
+        }
+
+        // Initialize on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingPetals();
+            loadSavedData();
+        });
+    </script>
+</body>
+</html>
